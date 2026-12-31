@@ -47,7 +47,7 @@
 <style>
 :root{--ink:#262320;--soft:#5b554d;--wall:#dedad2;--paper:#fbfaf7;--line:#d3cec4;--gold:#c4a35a;--pad:max(20px,calc((100vw - 1200px)/2));--tile:url(img/wall.webp)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0;padding:0}
 h1,h2{font-weight:640;font-stretch:112%;line-height:1.08;letter-spacing:-.018em;text-wrap:balance}
@@ -67,32 +67,45 @@ section{padding:clamp(56px,8vw,104px) var(--pad)}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:32px;height:64px;padding:0 var(--pad);background:var(--ink);color:#fff}
+header{display:flex;align-items:center;gap:32px;height:60px;padding:0 var(--pad);background:var(--ink);color:#fff}
 .mark{font:700 19px/1 Syncopate,Archivo,sans-serif;letter-spacing:.2em;text-decoration:none;margin-right:auto}
 header nav{display:flex;gap:28px;font-size:16px}
 header nav a{text-decoration:none;padding:12px 0}
 header nav a:hover{text-decoration:underline}
 .ring{font-weight:640;text-decoration:none;color:var(--gold);padding:12px 0;white-space:nowrap}
+.sides{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);line-height:1.2}
+.sides a{display:flex;align-items:center;gap:4px 14px;min-height:64px;padding:10px 24px;text-decoration:none;background:var(--gold);color:var(--ink)}
+.sides a:first-child{padding-left:var(--pad)}
+.sides b{font-weight:660;font-size:20px}.sides span{font-size:16px}
+.sides a:not([aria-current]) b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sides a[aria-current]{background:var(--wall)}
+.sides a:not([aria-current]):hover{background:#fff}
+.sides :focus-visible{outline-offset:-4px}
 @media(max-width:1080px){header nav{gap:20px}}
-@media(max-width:820px){header{gap:16px}header nav{gap:16px}header nav a:not(.keep){display:none}.ring{display:none}}
+@media(max-width:820px){header{gap:16px;height:54px;padding-inline:16px}header nav{gap:18px}header nav a:not(.keep){display:none}.ring{display:none}
+.sides a,.sides a:first-child{flex-direction:column;align-items:flex-start;justify-content:center;padding:9px 12px 10px 16px;min-height:62px}.sides b{font-size:16.5px}.sides span{font-size:14.5px}.sides .solo{display:none}}
 @media(max-width:400px){header .mark{font-size:16px;letter-spacing:.14em}}
+@media(max-width:380px){.sides a,.sides a:first-child{padding-inline:12px 6px}.sides b{font-size:14.5px}.sides span{font-size:12.5px}}
 </style>
 <header>
   <a class="mark" href="#top" aria-label="Altezza, back to top">ALTEZZA</a>
   <nav aria-label="Main">
     <a href="#repairs">Repairs</a>
-    <a href="#new-work">New drywall</a>
-    <a class="keep" href="#gc">Contractors</a>
+    <a href="#new-work">Remodels</a>
     <a href="#plaster">Plaster finishes</a>
     <a href="#about">About</a>
     <a class="keep" href="reparacion-de-drywall-los-angeles.html" lang="es" hreflang="es">Español</a>
   </nav>
   <a class="ring" href="tel:+14243313661">(424) 331-3661</a>
 </header>
+<nav class="sides" aria-label="Homeowner or contractor">
+  <a href="./" aria-current="true"><b>Homes &amp; property managers</b><span class="solo">Drywall repair</span></a>
+  <a href="drywall-subcontractor-los-angeles.html"><b>General contractors</b><span>Framing, drywall, Level 5</span></a>
+</nav>
 
 <main id="top">
 <style>
-.hero{position:relative;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 50vw;min-height:min(720px,calc(100svh - 64px));overflow:hidden;background:var(--wall) var(--tile) 0 0/450px}
+.hero{position:relative;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 50vw;min-height:min(720px,calc(100svh - 124px));overflow:hidden;background:var(--wall) var(--tile) 0 0/450px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgb(222 218 210/.82) 28%,rgb(222 218 210/.2) 56%,rgb(80 72 60/.16))}
 .say{position:relative;z-index:2;align-self:center;padding:56px 24px 56px var(--pad)}
 h1{font-size:clamp(42px,5.6vw,76px)}
@@ -100,6 +113,12 @@ h1{font-size:clamp(42px,5.6vw,76px)}
 .say>p{margin-top:20px;font-size:19px;max-width:33em}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .say .note{margin-top:20px;font-size:16px;color:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero::before{background:linear-gradient(rgb(222 218 210/.8) 50%,rgb(222 218 210/.1) 75%)}
+.say{padding:36px 20px 8px}.say>p{font-size:18px;margin-top:16px}.acts{margin-top:22px}.acts .btn{width:100%}.hero .acts .btn:not(.go){display:none}
+}
+</style>
+<style>
+/*stage*/
 .stage{position:relative;--x:62%;touch-action:pan-y}
 .dmg{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .dmg img{position:absolute;left:50%;top:50%;width:min(50vw,690px);max-width:none;transform:translate(-50%,-52%)}
@@ -112,9 +131,7 @@ h1{font-size:clamp(42px,5.6vw,76px)}
 .tag{position:absolute;top:20px;font-weight:620;font-size:15px;padding:5px 11px;background:var(--ink);color:#fff;pointer-events:none}
 .tag.b{right:calc(100% - var(--x) + 10px)}.tag.a{left:calc(var(--x) + 12px);background:var(--gold);color:var(--ink)}
 .cap{position:absolute;right:var(--pad);bottom:14px;font-size:14px;color:var(--ink);background:rgb(222 218 210/.85);padding:3px 8px;pointer-events:none}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero::before{background:linear-gradient(rgb(222 218 210/.8) 50%,rgb(222 218 210/.1) 75%)}
-.say{padding:36px 20px 8px}.say>p{font-size:18px;margin-top:16px}.acts{margin-top:22px}.acts .btn{width:100%}.hero .acts .btn:not(.go){display:none}
-.stage{height:min(96vw,430px)}.dmg img{width:min(98vw,460px)}.knife{width:170px}.cap{left:20px;right:auto}}
+@media(max-width:820px){.stage{height:min(96vw,430px)}.dmg img{width:min(98vw,460px)}.knife{width:170px}.cap{left:20px;right:auto}}
 </style>
 <section class="hero">
   <div class="say">
@@ -124,7 +141,7 @@ h1{font-size:clamp(42px,5.6vw,76px)}
       <a class="btn go" id="send" href="sms:+14243313661?&body=Hi%20Altezza%2C%20I%20need%20a%20drywall%20repair.%20My%20ZIP%20code%20is%20">Text photos of the damage</a>
       <a class="btn" href="tel:+14243313661">Call (424) 331-3661</a>
     </div>
-    <p class="note">Send one close-up, one wider photo and your ZIP code.<br><b>Licensed C-9 drywall contractor, CSLB #1153152</b></p>
+    <p class="note">Send one close-up, one wider photo and your ZIP code.<br><b>Licensed C-9 drywall contractor, <span style="white-space:nowrap">CSLB #1153152</span></b></p>
   </div>
   <div class="stage" id="stage" data-to="62">
     <div class="dmg"><img src="img/damage.webp" alt="Illustration of a wall with a broken hole, cracks and a water stain" width="1000" height="1000"></div>
@@ -134,6 +151,18 @@ h1{font-size:clamp(42px,5.6vw,76px)}
     <img class="knife" src="img/knife.webp" alt="" width="520" height="320">
     <span class="cap">Swipe to finish</span>
   </div>
+</section>
+
+<style>
+.togc{padding-block:clamp(40px,5vw,72px);background:linear-gradient(90deg,rgb(28 25 23/.94) 30%,rgb(28 25 23/.62) 70%,rgb(28 25 23/.3)),url(img/room_before.webp) 50% 38%/cover;color:#fff}
+.togc p{margin-top:12px;font-size:19px;max-width:32em}.togc .btn{margin-top:24px}
+.togc .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+@media(max-width:820px){.togc{background:linear-gradient(rgb(28 25 23/.86),rgb(28 25 23/.74)),url(img/room_before.webp) 50% 30%/cover}.togc p{font-size:18px}.togc .btn{width:100%}}
+</style>
+<section class="togc" id="gc">
+  <h2>General contractors, this way</h2>
+  <p>We also build full drywall jobs: metal framing, hang, Level 4 and Level 5 finish, and decorative plaster for new builds, remodels and tenant improvements.</p>
+  <a class="btn go" href="drywall-subcontractor-los-angeles.html">Go to the contractor site</a>
 </section>
 
 <style>
@@ -213,85 +242,26 @@ h1{font-size:clamp(42px,5.6vw,76px)}
 @media(max-width:820px){.full{grid-template-columns:minmax(0,1fr)}.full .lead{position:static}}
 </style>
 <section class="full" id="new-work">
-  <div class="lead"><h2>New builds, remodels and commercial interiors</h2><p>We also frame, hang and finish full jobs, from a single room to a whole building interior.</p></div>
+  <div class="lead"><h2>Remodels, additions and ADUs</h2><p>Got more than a repair? We hang and finish whole rooms too, from bare studs to walls ready for primer.</p></div>
   <dl class="rows">
-    <div><dt>Hang, tape and finish</dt><dd>New homes, additions, ADUs, garage conversions, offices and retail, from first board to final sand.</dd></div>
-    <div><dt>Metal stud framing</dt><dd>Non-load-bearing partitions, soffits and furring, framed and boarded under one contract.</dd></div>
-    <div><dt>Drywall ceilings</dt><dd>Flat, dropped and coffered ceilings and soffits, including suspended drywall grid.</dd></div>
-    <div><dt>Level 5 finish</dt><dd>A full skim coat for gloss paint, big windows and side lighting, where Level 4 joints can show through.</dd></div>
-    <div><dt>Sound-rated walls</dt><dd>Double layers, resilient channel and decoupled walls for bedrooms, studios and shared walls.</dd></div>
+    <div><dt>New drywall</dt><dd>Additions, ADUs, garage conversions, kitchens and baths, from first board to final sand.</dd></div>
+    <div><dt>Smooth walls</dt><dd>A Level 5 skim coat for gloss paint, big windows and side lighting, where joints can show through.</dd></div>
+    <div><dt>Ceilings</dt><dd>Flat, dropped and coffered drywall ceilings and soffits.</dd></div>
+    <div><dt>Quieter rooms</dt><dd>Double layers, resilient channel and decoupled walls for bedrooms, studios and shared walls.</dd></div>
   </dl>
 </section>
 
 <style>
-.room{padding:0;background:var(--ink)}
-.room .stage{height:min(66.6vw,86svh,900px);overflow:hidden;--x:78%}
-.room .stage>img:not(.knife),.room .dmg img{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;max-width:none;transform:none;object-fit:cover;object-position:60% 50%}
-.room .knife{width:clamp(190px,24vw,380px);top:52%}
-.room .cap{left:50%;right:auto;transform:translateX(-50%);bottom:16px;white-space:nowrap}
 .jobs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 32px}
 .jobs h2{grid-column:1/-1}
 .jobs figure{display:flex;flex-direction:column}.jobs img{flex:1;height:clamp(300px,44vw,560px);object-fit:cover}
 .jobs figcaption{margin-top:10px;font-weight:620}
-@media(max-width:820px){.room .stage{height:118vw;max-height:80svh}.room .knife{width:190px}.jobs{grid-template-columns:minmax(0,1fr)}.jobs img{height:auto}}
+@media(max-width:820px){.jobs{grid-template-columns:minmax(0,1fr)}.jobs img{height:auto}}
 </style>
-<section class="room" aria-label="Swipe from taped drywall to a finished room">
-  <div class="stage" data-to="64">
-    <img src="img/room_after.webp" alt="Illustration of the same room finished, painted and trimmed" width="1800" height="1200" loading="lazy" draggable="false">
-    <div class="dmg"><img src="img/room_before.webp" alt="Illustration of a room with drywall hung and taped in straight, even bands" width="1800" height="1200" loading="lazy" draggable="false"></div>
-    <div class="wet"></div><div class="edge"></div>
-    <span class="tag b" aria-hidden="true">Taped</span><span class="tag a" aria-hidden="true">Finished</span>
-    <input type="range" min="0" max="100" value="64" aria-label="Swipe the knife to finish the room">
-    <img class="knife" src="img/knife.webp" alt="" width="520" height="320" draggable="false">
-    <span class="cap">Swipe to finish</span>
-  </div>
-</section>
-
 <section class="jobs" id="work">
   <h2>Finished work</h2>
   <figure><img src="img/work_fireplace.webp" alt="Troweled plaster fireplace with an arched firebox and a rustic wood mantel" width="1000" height="1250" loading="lazy"><figcaption>Plaster fireplace</figcaption></figure>
   <figure><img src="img/work_arch.webp" alt="Arched bathroom entry with smooth finished walls and ceiling" width="1300" height="919" loading="lazy"><figcaption>Arched entry, smooth walls</figcaption></figure>
-</section>
-
-<style>
-.gc{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:start}
-.gc p{margin-top:18px;max-width:34em;font-size:18px}
-.gc .btn:not(.go){color:#fff;border-color:#fff}
-.gc .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
-.sheet{background:var(--paper);color:var(--ink);padding:clamp(20px,3vw,32px)}
-.sheet dl>div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
-.sheet dt{font-size:16px;font-weight:400;line-height:1.5;color:var(--soft)}
-.sheet dd{font-weight:600;overflow-wrap:anywhere}
-.sheet h3{margin-bottom:14px}
-.sheet .btn{width:100%;margin-top:18px}
-.sheet .btn:not(.go){color:var(--ink);border-color:var(--ink)}
-.sheet .btn:hover{background:var(--ink);color:#fff}
-@media(max-width:820px){.gc{grid-template-columns:minmax(0,1fr)}.sheet dl>div{grid-template-columns:6.4em minmax(0,1fr)}}
-</style>
-<section class="gc" id="gc">
-  <div>
-    <h2>Drywall bids for general contractors</h2>
-    <p>Send the plans, project address, bid deadline and expected start date. Our written bid lists the work included, finish levels, exclusions and any alternates.</p>
-    <p>We bid drywall installation, non-load-bearing metal framing, Level 4 and Level 5 finishes, tenant improvements and patching after other trades.</p>
-    <div class="acts">
-      <a class="btn go" href="mailto:emerson@altezzainteriors.com?subject=Bid%20request%3A%20%5Bproject%20address%5D&body=Project%20address%3A%0AScope%20(framing%2C%20hang%2C%20finish%20level)%3A%0ABid%20due%3A%0AStart%20date%3A%0ALink%20to%20plans%3A%0A">Email plans for a bid</a>
-      <a class="btn" href="tel:+14243313661">Call Emerson</a>
-    </div>
-    <p class="more"><a href="drywall-subcontractor-los-angeles.html">What to send and what the bid covers</a></p>
-  </div>
-  <div class="sheet">
-    <h3>Subcontractor info</h3>
-    <dl id="sub">
-      <div><dt>Legal name</dt><dd>Altezza Corporation</dd></div>
-      <div><dt>License</dt><dd><a href="https://www.cslb.ca.gov/1153152">CSLB #1153152</a></dd></div>
-      <div><dt>Class</dt><dd>C-9 Drywall</dd></div>
-      <div><dt>Insurance</dt><dd>Certificate on request</dd></div>
-      <div><dt>Contact</dt><dd>Emerson Salguero</dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:+14243313661">(424) 331-3661</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:emerson@altezzainteriors.com">emerson@<wbr>altezzainteriors.com</a></dd></div>
-    </dl>
-    <button class="btn" id="copy" type="button">Copy sub info</button>
-  </div>
 </section>
 
 <style>
@@ -398,7 +368,7 @@ footer .mark{display:block;font-size:24px;margin-bottom:8px}
   <div><span class="mark">ALTEZZA</span>Elevated Interiors</div>
   <div><a href="tel:+14243313661">(424) 331-3661</a><br><a href="mailto:emerson@altezzainteriors.com">emerson@altezzainteriors.com</a></div>
   <div>Monday to Saturday, 7 am to 7 pm<br><span lang="es">Se habla español</span></div>
-  <div>© 2026 Altezza Corporation<br>CSLB License #1153152, C-9 Drywall<br>Repair and swipe pictures are illustrations</div>
+  <div>© 2026 Altezza Corporation<br>CSLB License #1153152, C-9 Drywall<br>Repair, finish and swipe pictures are illustrations</div>
 </footer>
 <div class="bar"><a href="tel:+14243313661">Call</a><a id="send2" href="sms:+14243313661?&body=Hi%20Altezza%2C%20I%20need%20a%20drywall%20repair.%20My%20ZIP%20code%20is%20">Text photos</a></div>
 
@@ -420,6 +390,7 @@ for(const st of document.querySelectorAll('.stage')){
   if(!calm){x=to=97;paint();const seen=new IntersectionObserver(es=>{if(es[0].isIntersecting){seen.disconnect();setTimeout(()=>{if(!used)go(home)},450)}},{threshold:.45});seen.observe(st)}else paint();
 }
 
+/*endswipe*/
 // computers can't reliably open a text message, so send those visitors to the form and email
 const phone=matchMedia('(pointer:coarse)').matches;
 if(!phone){$('send').href='#quote';$('send').textContent='Request a free quote';$('bytext').textContent='Open email draft';$('bymail').textContent='Open text message'}
@@ -428,7 +399,6 @@ const open=text=>{const m=encodeURIComponent(words());location.href=text?`sms:${
 $('form').addEventListener('submit',e=>{e.preventDefault();open(phone)});
 $('bymail').addEventListener('click',()=>open(!phone));
 
-$('copy').addEventListener('click',async()=>{const t=[...$('sub').children].map(d=>d.children[0].textContent+': '+d.children[1].textContent.trim()).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy blocked. Select the text above.'}setTimeout(()=>$('copy').textContent='Copy sub info',2500)});
 }
 </script>
 </body>
